@@ -1,4 +1,5 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
+import { instalarCliquesWhatsApp } from '@/lib/ga4';
 import { useAnalytics } from '@/hooks/useAnalytics';
 
 interface AnalyticsTrackerProps {
@@ -7,5 +8,6 @@ interface AnalyticsTrackerProps {
 
 export const AnalyticsTracker = ({ children }: AnalyticsTrackerProps) => {
   useAnalytics();
+  useEffect(() => instalarCliquesWhatsApp(), []);
   return <>{children}</>;
 };

@@ -150,6 +150,27 @@
       })();
     </script>
     <!-- End Meta Pixel -->
+    <!-- Google Analytics 4 (G-DXZSF0KJD1). Mesmas regras do pixel: só no site no ar,
+         fora do /admin e fora de navegadores marcados como internos. As trocas de
+         página da SPA são contadas pela medição aprimorada do GA4 (histórico do
+         navegador), então não há page_view manual no app. -->
+    <script>
+      (function () {
+        var interno = false;
+        try { interno = localStorage.getItem('analytics_ignorar') === '1'; } catch (e) {}
+        var noAr = location.hostname === 'jeffersonlobo.tech' || location.hostname === 'www.jeffersonlobo.tech';
+        if (!noAr || interno || /^\/admin(\/|$)/.test(location.pathname)) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXZSF0KJD1';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-DXZSF0KJD1');
+      })();
+    </script>
+    <!-- End Google Analytics 4 -->
   </head>
 
 

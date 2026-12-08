@@ -154,7 +154,7 @@ const PodcastEpisodio = () => {
               className="w-full"
               src={episodio.audio_url}
               onPlay={() => trackCTA('podcast_play', 'podcast_episodio')}
-              onEnded={() => setTerminou(true)}
+              onEnded={() => { setTerminou(true); trackCTA('podcast_complete', 'podcast_episodio'); }}
             >
               Seu navegador não suporta o elemento de áudio.
             </audio>
