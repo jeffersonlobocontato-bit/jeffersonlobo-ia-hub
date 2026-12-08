@@ -2610,6 +2610,16 @@ export type Database = {
           titulo: string
         }[]
       }
+      get_public_contact_info: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          instagram_url: string
+          linkedin_url: string
+          whatsapp: string
+          youtube_url: string
+        }[]
+      }
       get_unique_visitors: {
         Args: { end_date?: string; start_date?: string }
         Returns: number

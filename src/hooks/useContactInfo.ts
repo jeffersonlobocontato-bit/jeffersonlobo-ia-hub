@@ -5,13 +5,9 @@ export const useContactInfo = () => {
   return useQuery({
     queryKey: ['contact_info'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('contact_info')
-        .select('*')
-        .maybeSingle();
-      
+      const { data, error } = await supabase.rpc('get_public_contact_info');
       if (error) throw error;
-      return data;
+      return data?.[0] ?? null;
     },
     staleTime: 0, // Sem cache para mobile
     gcTime: 1000 * 60 * 10,
